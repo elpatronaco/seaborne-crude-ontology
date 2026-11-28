@@ -6,7 +6,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 ex:f01-fob-spot-contract a sc:SpotContract ;
-    rdfs:label "F01 FOB Spot Contract"@en ;
+    rdfs:label "FOB Spot Contract SC-2026-F01"@en ;
     sc:backedByRecap ex:f01-sweet-crude-recap ;
     sc:contractDate "2026-05-25"^^xsd:date ;
     sc:contractId "SC-2026-F01" ;
@@ -20,17 +20,17 @@ ex:f01-fob-spot-contract a sc:SpotContract ;
     sc:operationalTolerancePercent 5.0 .
 
 ex:f01-fob-vessel-nor a sc:NoticeOfReadiness ;
-    rdfs:label "F01 Clean Freight Vessel NOR"@en ;
+    rdfs:label "NOR — MT North Star"@en ;
     sc:eventDate "2026-06-10"^^xsd:date ;
     sc:forCargo ex:f01-sweet-crude-cargo .
 
 ex:f01-loading-event a sc:LoadingEvent ;
-    rdfs:label "F01 Sweet Crude Load"@en ;
+    rdfs:label "Loading Completion — MT North Star"@en ;
     sc:eventDate "2026-06-15"^^xsd:date ;
     sc:forCargo ex:f01-sweet-crude-cargo .
 
 ex:f01-vessel-nomination a sc:VesselNomination ;
-    rdfs:label "F01 Vessel Nomination"@en ;
+    rdfs:label "Vessel Nomination — MT North Star"@en ;
     sc:eventDate "2026-06-01"^^xsd:date ;
     sc:forCargo ex:f01-sweet-crude-cargo ;
     sc:nominatesVessel ex:f01-fob-afra-vessel .
@@ -40,21 +40,20 @@ ex:f01-beanr-port a sc:Port ;
     skos:altLabel "BEANR" .
 
 ex:f01-buyer a sc:Party ;
-    rdfs:label "Buyer F01"@en ;
-    rdfs:comment "Buyer in the compliant FOB spot case."@en .
+    rdfs:label "Antwerp Refining NV"@en .
 
 ex:f01-contracted-qty a sc:CargoQuantity ;
-    rdfs:label "F01 Contracted Quantity"@en ;
+    rdfs:label "Contracted Parcel SC-2026-F01"@en ;
     sc:hasQuantityUnit sc:MetricTonne ;
     sc:quantityValue 75000.0 .
 
 ex:f01-gtc a sc:GTC ;
-    rdfs:label "F01 Standard GTC"@en ;
+    rdfs:label "North Sea FOB GTC 2020"@en ;
     sc:hasIncotermEdition sc:Incoterms2020 ;
     sc:nominationNoticeDays 8 .
 
 ex:f01-guar-spec a sc:GuaranteedSpecification ;
-    rdfs:label "F01 Guaranteed Specification"@en ;
+    rdfs:label "Guaranteed Quality Spec SC-2026-F01"@en ;
     sc:maxAPIGravity 42.0 ;
     sc:maxSulfurContent 0.50 ;
     sc:minAPIGravity 35.0 .
@@ -72,7 +71,7 @@ ex:f01-laycan-start a time:Instant ;
     time:inXSDDate "2026-06-11"^^xsd:date .
 
 ex:f01-loaded-qty a sc:CargoQuantity ;
-    rdfs:label "F01 Loaded Quantity"@en ;
+    rdfs:label "Loaded B/L Quantity SC-2026-F01"@en ;
     sc:hasQuantityUnit sc:MetricTonne ;
     sc:quantityValue 74945.0 .
 
@@ -81,18 +80,17 @@ ex:f01-rott-port a sc:Port ;
     skos:altLabel "ROTT" .
 
 ex:f01-seller a sc:Party ;
-    rdfs:label "Seller F01"@en ;
-    rdfs:comment "Seller in the compliant FOB spot case."@en .
+    rdfs:label "North Sea Crude Trading Ltd."@en .
 
 ex:f01-sweet-crude-recap a sc:DealRecap ;
-    rdfs:label "F01 Sweet Crude Recap"@en .
+    rdfs:label "Deal Recap SC-2026-F01"@en .
 
 ex:f01-fob-afra-vessel a sc:Vessel ;
-    rdfs:label "F01 Clean Freight Vessel"@en ;
+    rdfs:label "MT North Star"@en ;
     sc:deadweightTonnage 80000.0 .
 
 ex:f01-sweet-crude-cargo a sc:Cargo ;
-    rdfs:label "F01 Sweet Crude"@en ;
+    rdfs:label "Forties Blend Cargo"@en ;
     sc:carriedByVessel ex:f01-fob-afra-vessel ;
     sc:hasDischargePort ex:f01-beanr-port ;
     sc:hasLaycan ex:f01-laycan ;
