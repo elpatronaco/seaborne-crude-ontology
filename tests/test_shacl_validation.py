@@ -26,3 +26,17 @@ def test_f01_fob_spot_compliant(inferred_f01: Graph, shacl_shapes: Graph) -> Non
     conforms, violations = _validate(inferred_f01, shacl_shapes)
     assert conforms is True
     assert violations == set()
+
+
+def test_f02_cfr_cif_operational_breaches(inferred_f02: Graph, shacl_shapes: Graph) -> None:
+    """F02 must report exact 5 breaches across CFR (CQ06) and CIF (CQ08, CQ10, CQ11, CQ12)."""
+    conforms, violations = _validate(inferred_f02, shacl_shapes)
+    expected = {
+        (EX["f02a-vessel-nor"], SC.CQ06_LateNORShape),
+        (EX["f02b-vessel-nomination"], SC.CQ08_VesselNominationNoticeShape),
+        (EX["f02b-cargo"], SC.CQ10_QuantityToleranceShape),
+        (EX["f02b-cargo"], SC.CQ11_GuaranteedAPIShape),
+        (EX["f02b-cargo"], SC.CQ12_GuaranteedSulfurShape),
+    }
+    assert conforms is False
+    assert violations == expected
