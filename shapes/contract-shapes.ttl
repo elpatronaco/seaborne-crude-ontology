@@ -1,52 +1,41 @@
-@prefix sc: <https://w3id.org/seaborne-crude#>.
-@prefix sh: <http://www.w3.org/ns/shacl#>.
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix sc: <https://w3id.org/seaborne-crude#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-sc:PhysicalCrudeContractShape a sh:NodeShape;
-  sh:targetClass sc:PhysicalCrudeContract;
-  sh:property [
-    sh:path sc:hasIncotermRule;
-    sh:minCount 1;
-    sh:maxCount 1;
-    sh:class sc:IncotermRule;
-    sh:message "A physical crude contract must specify exactly one Incoterm rule."@en;
-  ];
-  sh:property [
-    sh:path sc:hasBuyer;
-    sh:minCount 1;
-    sh:maxCount 1;
-    sh:class sc:Party;
-    sh:message "A physical crude contract must specify exactly one buyer."@en;
-  ];
-  sh:property [
-    sh:path sc:hasSeller;
-    sh:minCount 1;
-    sh:maxCount 1;
-    sh:class sc:Party;
-    sh:message "A physical crude contract must specify exactly one seller."@en;
-  ];
-  sh:property [
-    sh:path sc:hasContractedQuantity;
-    sh:minCount 1;
-    sh:maxCount 1;
-    sh:class sc:CargoQuantity;
-    sh:message "A physical crude contract must specify exactly one contracted parcel quantity."@en;
-  ].
+sc:CargoQuantityShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:message "A cargo quantity must have a single positive decimal value."@en ;
+            sh:minCount 1 ;
+            sh:minExclusive 0.0 ;
+            sh:path sc:quantityValue ],
+        [ sh:class sc:QuantityUnit ;
+            sh:maxCount 1 ;
+            sh:message "A cargo quantity must specify exactly one quantity unit."@en ;
+            sh:minCount 1 ;
+            sh:path sc:hasQuantityUnit ] ;
+    sh:targetClass sc:CargoQuantity .
 
-sc:CargoQuantityShape a sh:NodeShape;
-  sh:targetClass sc:CargoQuantity;
-  sh:property [
-    sh:path sc:quantityValue;
-    sh:minCount 1;
-    sh:maxCount 1;
-    sh:datatype xsd:decimal;
-    sh:minExclusive 0.0;
-    sh:message "A cargo quantity must have a single positive decimal value."@en;
-  ];
-  sh:property [
-    sh:path sc:hasQuantityUnit;
-    sh:minCount 1;
-    sh:maxCount 1;
-    sh:class sc:QuantityUnit;
-    sh:message "A cargo quantity must specify exactly one quantity unit."@en;
-  ].
+sc:PhysicalCrudeContractShape a sh:NodeShape ;
+    sh:property [ sh:class sc:IncotermRule ;
+            sh:maxCount 1 ;
+            sh:message "A physical crude contract must specify exactly one Incoterm rule."@en ;
+            sh:minCount 1 ;
+            sh:path sc:hasIncotermRule ],
+        [ sh:class sc:Party ;
+            sh:maxCount 1 ;
+            sh:message "A physical crude contract must specify exactly one buyer."@en ;
+            sh:minCount 1 ;
+            sh:path sc:hasBuyer ],
+        [ sh:class sc:Party ;
+            sh:maxCount 1 ;
+            sh:message "A physical crude contract must specify exactly one seller."@en ;
+            sh:minCount 1 ;
+            sh:path sc:hasSeller ],
+        [ sh:class sc:CargoQuantity ;
+            sh:maxCount 1 ;
+            sh:message "A physical crude contract must specify exactly one contracted parcel quantity."@en ;
+            sh:minCount 1 ;
+            sh:path sc:hasContractedQuantity ] ;
+    sh:targetClass sc:PhysicalCrudeContract .
+
