@@ -86,3 +86,18 @@ def test_cq09_afra_classes_and_ports(inferred_all_datasets: Graph) -> None:
         ("SC-2026-F03A", "f03a-cargo", "f03a-afra-vessel", "Aframax", "114500.0", "f03a-trcey-port", "f03a-frfos-port"),
         ("SC-2026-F03B", "f03b-cargo", "f03b-afra-vessel", "Aframax", "108200.0", "f03b-ushou-port", "f03b-esbil-port"),
     ]
+
+
+def test_cq13_typical_deviation_within_guarantees(inferred_all_datasets: Graph) -> None:
+    assert _run_cq(inferred_all_datasets, "cq13.rq") == [
+        ("SC-2026-F02A", "f02a-cargo", "31.0", "32.5", "1.45", "1.10"),
+    ]
+
+
+def test_cq14_eia_classification(inferred_all_datasets: Graph) -> None:
+    assert _run_cq(inferred_all_datasets, "cq14.rq") == [
+        ("SC-2026-F01", "f01-sweet-crude-cargo", "LightCrudeCargo", "SweetCrudeCargo"),
+        ("SC-2026-F02A", "f02a-cargo", "IntermediateCrudeCargo", "SourCrudeCargo"),
+        ("SC-2026-F02B", "f02b-cargo", "HeavyCrudeCargo", "SourCrudeCargo"),
+        ("SC-2026-F03A", "f03a-cargo", "IntermediateCrudeCargo", "SweetCrudeCargo"),
+    ]
