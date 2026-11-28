@@ -4,16 +4,17 @@
 from pathlib import Path
 from rdflib import Graph
 
-ONTOLOGY_DIR = Path(__file__).resolve().parent.parent / "ontology"
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+WORKSPACE_ROOT = Path(__file__).resolve().parent.parent
 
 
 def main() -> None:
-    for directory in [ONTOLOGY_DIR, DATA_DIR]:
-        for path in sorted(directory.glob("*.ttl")):
+    for directory in ["ontology", "data", "shapes"]:
+        target_dir = WORKSPACE_ROOT / directory
+
+        for path in sorted(target_dir.glob("*.ttl")):
             g = Graph().parse(path, format="turtle")
             g.serialize(destination=str(path), format="turtle")
-            print(f"Formatted {path.relative_to(directory.parent)}")
+            print(f"Formatted {path.relative_to(target_dir.parent)}")
 
 
 if __name__ == "__main__":
