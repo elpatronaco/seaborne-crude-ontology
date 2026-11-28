@@ -1,0 +1,13 @@
+# CQ14: How is a cargo classified by EIA crude density and sulfur thresholds?
+PREFIX sc: <https://w3id.org/seaborne-crude#>
+
+SELECT ?contractId ?cargo ?densityClass ?sulfurClass
+WHERE {
+    ?contract sc:contractId ?contractId ;
+              sc:hasCargo ?cargo .
+    ?cargo a ?densityClass ;
+           a ?sulfurClass .
+    FILTER (?densityClass IN (sc:HeavyCrudeCargo, sc:IntermediateCrudeCargo, sc:LightCrudeCargo))
+    FILTER (?sulfurClass IN (sc:SweetCrudeCargo, sc:SourCrudeCargo))
+}
+ORDER BY ?contractId
