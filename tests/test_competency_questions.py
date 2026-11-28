@@ -48,3 +48,21 @@ def test_cq03_incoterms_edition_and_override(inferred_all_datasets: Graph) -> No
         ("SC-2026-F03A", "Incoterms2020", "Incoterms2020", "false"),
         ("SC-2026-F03B", "Incoterms2020", "Incoterms2020", "false"),
     ]
+
+
+def test_cq04_recaps_and_gtcs(inferred_all_datasets: Graph) -> None:
+    assert _run_cq(inferred_all_datasets, "cq04.rq") == [
+        ("SC-2026-F01", "SpotContract", "f01-sweet-crude-recap", "f01-gtc"),
+        ("SC-2026-F02A", "SpotContract", "f02a-recap", "f02a-gtc"),
+        ("SC-2026-F02B", "SpotContract", "f02b-recap", "f02b-gtc"),
+        ("SC-2026-F03A", "TermContract", "f03a-recap-1", "f03a-gtc"),
+        ("SC-2026-F03A", "TermContract", "f03a-recap-2", "f03a-gtc"),
+        ("SC-2026-F03B", "SpotContract", "f03b-recap", "f03b-gtc"),
+    ]
+
+
+def test_cq05_seller_freight_and_transit_risk(inferred_all_datasets: Graph) -> None:
+    assert _run_cq(inferred_all_datasets, "cq05.rq") == [
+        ("SC-2026-F03A", "DAP"),
+        ("SC-2026-F03B", "DAP"),
+    ]
