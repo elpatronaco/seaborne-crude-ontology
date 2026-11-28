@@ -1,0 +1,34 @@
+@prefix sc: <https://w3id.org/seaborne-crude#>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+sc:PhysicalCrudeContractShape a sh:NodeShape;
+  sh:targetClass sc:PhysicalCrudeContract;
+  sh:property [
+    sh:path sc:hasIncotermRule;
+    sh:minCount 1;
+    sh:maxCount 1;
+    sh:class sc:IncotermRule;
+    sh:message "A physical crude contract must specify exactly one Incoterm rule."@en;
+  ];
+  sh:property [
+    sh:path sc:hasBuyer;
+    sh:minCount 1;
+    sh:maxCount 1;
+    sh:class sc:Party;
+    sh:message "A physical crude contract must specify exactly one buyer."@en;
+  ];
+  sh:property [
+    sh:path sc:hasSeller;
+    sh:minCount 1;
+    sh:maxCount 1;
+    sh:class sc:Party;
+    sh:message "A physical crude contract must specify exactly one seller."@en;
+  ];
+  sh:property [
+    sh:path sc:hasContractedQuantity;
+    sh:minCount 1;
+    sh:maxCount 1;
+    sh:class sc:CargoQuantity;
+    sh:message "A physical crude contract must specify exactly one contracted parcel quantity."@en;
+  ].
