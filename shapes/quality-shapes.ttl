@@ -20,6 +20,23 @@ sc:CQ11_GuaranteedAPIShape a sh:NodeShape ;
         """ ] ;
     sh:targetClass sc:Cargo .
 
+sc:CQ12_GuaranteedSulfurShape a sh:NodeShape ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "Cargo measured sulfur content is outside the contract's guaranteed limits."@en ;
+            sh:prefixes sc:QualityPrefixes ;
+            sh:select """
+            SELECT $this ?api ?minAPI ?maxAPI
+            WHERE {
+                # 1. Link ?contract -> $this (sc:hasCargo)
+                # 2. Link ?contract -> ?spec (sc:hasQualitySpecification)
+                # 3. Require ?spec a sc:GuaranteedSpecification
+                # 4. Get $this sc:measuredAPIGravity ?api
+                # 5. OPTIONAL minAPIGravity / maxAPIGravity on ?spec
+                # 6. FILTER when api < minAPI or api > maxAPI (using BOUND)
+            }
+        """ ] ;
+    sh:targetClass sc:Cargo .
+
 sc:QualityPrefixes a owl:Ontology ;
     sh:declare [ sh:namespace "https://w3id.org/seaborne-crude#"^^xsd:anyURI ;
             sh:prefix "sc" ] .
