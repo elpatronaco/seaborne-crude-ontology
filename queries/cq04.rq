@@ -1,0 +1,12 @@
+# CQ04: Which spot and term contracts are evidenced by a deal recap, and which GT&Cs do they incorporate?
+PREFIX sc: <https://w3id.org/seaborne-crude#>
+
+SELECT ?contractId ?contractType ?recap ?gtc
+WHERE {
+    ?contract a ?contractType ;
+              sc:contractId ?contractId ;
+              sc:backedByRecap ?recap ;
+              sc:incorporatesGTC ?gtc .
+    FILTER (?contractType IN (sc:SpotContract, sc:TermContract))
+}
+ORDER BY ?contractId ?recap

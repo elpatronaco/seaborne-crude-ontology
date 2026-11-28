@@ -1,0 +1,10 @@
+# CQ05: Which contracts have the seller bearing both sea-freight cost and transit risk?
+PREFIX sc: <https://w3id.org/seaborne-crude#>
+
+SELECT ?contractId ?rule
+WHERE {
+    ?contract a sc:SellerFreightAndTransitRiskContract ;
+              sc:contractId ?contractId ;
+              sc:hasIncotermRule ?rule .
+}
+ORDER BY ?contractId
