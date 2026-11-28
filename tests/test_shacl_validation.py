@@ -40,3 +40,16 @@ def test_f02_cfr_cif_operational_breaches(inferred_f02: Graph, shacl_shapes: Gra
     }
     assert conforms is False
     assert violations == expected
+
+
+def test_f03_dap_term_outturn_dwt(inferred_f03: Graph, shacl_shapes: Graph) -> None:
+    """F03 must report exact 4 breaches (CQ10 outturn/unit mismatch + CQ19 MT/bbl DWT)."""
+    conforms, violations = _validate(inferred_f03, shacl_shapes)
+    expected = {
+        (EX["f03a-cargo"], SC.CQ10_QuantityToleranceShape),
+        (EX["f03a-cargo"], SC.CQ19_VesselDWTCapacityShape),
+        (EX["f03b-cargo"], SC.CQ10_QuantityToleranceShape),
+        (EX["f03b-cargo"], SC.CQ19_VesselDWTCapacityShape),
+    }
+    assert conforms is False
+    assert violations == expected
