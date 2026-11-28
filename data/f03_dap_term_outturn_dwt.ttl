@@ -1,0 +1,99 @@
+@prefix ex: <https://w3id.org/seaborne-crude/examples#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sc: <https://w3id.org/seaborne-crude#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:f03a-dap-term-contract a sc:TermContract ;
+    rdfs:label "DAP Term Contract SC-2026-F03A"@en ;
+    sc:backedByRecap ex:f03a-recap-1,
+        ex:f03a-recap-2 ;
+    sc:contractDate "2026-09-07"^^xsd:date ;
+    sc:contractId "SC-2026-F03A" ;
+    sc:hasBuyer ex:f03a-buyer ;
+    sc:hasCargo ex:f03a-cargo ;
+    sc:hasContractedQuantity ex:f03a-contracted-qty ;
+    sc:hasIncotermRule sc:DAP ;
+    sc:hasQualitySpecification ex:f03a-guar-spec ;
+    sc:hasSeller ex:f03a-seller ;
+    sc:incorporatesGTC ex:f03a-gtc ;
+    sc:operationalTolerancePercent 5.0 .
+
+ex:f03a-vessel-nomination a sc:VesselNomination ;
+    rdfs:label "Vessel Nomination — MT Bosphorus Wave"@en ;
+    sc:eventDate "2026-09-08"^^xsd:date ;
+    sc:forCargo ex:f03a-cargo ;
+    sc:nominatesVessel ex:f03a-afra-vessel .
+
+ex:f03a-vessel-nor a sc:NoticeOfReadiness ;
+    rdfs:label "NOR — MT Bosphorus Wave"@en ;
+    sc:eventDate "2026-09-10"^^xsd:date ;
+    sc:forCargo ex:f03a-cargo .
+
+ex:f03a-buyer a sc:Party ;
+    rdfs:label "Provence Refining SAS"@en .
+
+ex:f03a-contracted-qty a sc:CargoQuantity ;
+    rdfs:label "Contracted Parcel SC-2026-F03A"@en ;
+    sc:hasQuantityUnit sc:MetricTonne ;
+    sc:quantityValue 130000.0 .
+
+ex:f03a-discharged-qty a sc:CargoQuantity ;
+    rdfs:label "Discharged Outturn SC-2026-F03A"@en ;
+    sc:hasQuantityUnit sc:MetricTonne ;
+    sc:quantityValue 119650.0 .
+
+ex:f03a-frfos-port a sc:Port ;
+    rdfs:label "Fos-sur-Mer"@en ;
+    skos:altLabel "FRFOS" .
+
+ex:f03a-gtc a sc:GTC ;
+    rdfs:label "Mediterranean DAP GTC 2020"@en ;
+    sc:hasIncotermEdition sc:Incoterms2020 ;
+    sc:nominationNoticeDays 8 .
+
+ex:f03a-guar-spec a sc:GuaranteedSpecification ;
+    rdfs:label "Guaranteed Quality Spec SC-2026-F03A"@en ;
+    sc:maxSulfurContent 0.60 ;
+    sc:minAPIGravity 30.0 .
+
+ex:f03a-laycan a sc:Laycan ;
+    time:hasBeginning ex:f03a-laycan-start ;
+    time:hasEnd ex:f03a-laycan-end ;
+    sc:laycanEndDate "2026-09-13"^^xsd:date ;
+    sc:laycanStartDate "2026-09-10"^^xsd:date .
+
+ex:f03a-laycan-end a time:Instant ;
+    time:inXSDDate "2026-09-13"^^xsd:date .
+
+ex:f03a-laycan-start a time:Instant ;
+    time:inXSDDate "2026-09-10"^^xsd:date .
+
+ex:f03a-recap-1 a sc:DealRecap ;
+    rdfs:label "Term Allocation Recap Q3-1"@en .
+
+ex:f03a-recap-2 a sc:DealRecap ;
+    rdfs:label "Term Allocation Recap Q3-2"@en .
+
+ex:f03a-seller a sc:Party ;
+    rdfs:label "Caspian Export Trading AG"@en .
+
+ex:f03a-trcey-port a sc:Port ;
+    rdfs:label "Ceyhan"@en ;
+    skos:altLabel "TRCEY" .
+
+ex:f03a-afra-vessel a sc:Vessel ;
+    rdfs:label "MT Bosphorus Wave"@en ;
+    sc:deadweightTonnage 114500.0 .
+
+ex:f03a-cargo a sc:Cargo ;
+    rdfs:label "Azeri Light Cargo"@en ;
+    sc:carriedByVessel ex:f03a-afra-vessel ;
+    sc:hasDischargePort ex:f03a-frfos-port ;
+    sc:hasDischargedQuantity ex:f03a-discharged-qty ;
+    sc:hasLaycan ex:f03a-laycan ;
+    sc:hasLoadPort ex:f03a-trcey-port ;
+    sc:measuredAPIGravity 33.0 ;
+    sc:measuredSulfurContent 0.45 .
+
