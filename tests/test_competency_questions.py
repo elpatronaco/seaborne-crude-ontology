@@ -66,3 +66,23 @@ def test_cq05_seller_freight_and_transit_risk(inferred_all_datasets: Graph) -> N
         ("SC-2026-F03A", "DAP"),
         ("SC-2026-F03B", "DAP"),
     ]
+
+
+def test_cq07_vessel_nominator(inferred_all_datasets: Graph) -> None:
+    assert _run_cq(inferred_all_datasets, "cq07.rq") == [
+        ("SC-2026-F01", "FOB", "f01-buyer"),
+        ("SC-2026-F02A", "CFR", "f02a-seller"),
+        ("SC-2026-F02B", "CIF", "f02b-seller"),
+        ("SC-2026-F03A", "DAP", "f03a-seller"),
+        ("SC-2026-F03B", "DAP", "f03b-seller"),
+    ]
+
+
+def test_cq09_afra_classes_and_ports(inferred_all_datasets: Graph) -> None:
+    assert _run_cq(inferred_all_datasets, "cq09.rq") == [
+        ("SC-2026-F01", "f01-sweet-crude-cargo", "f01-fob-afra-vessel", "Aframax", "80000.0", "f01-rott-port", "f01-beanr-port"),
+        ("SC-2026-F02A", "f02a-cargo", "f02a-suez-vessel", "Suezmax", "156400.0", "f02a-iqbsr-port", "f02a-escar-port"),
+        ("SC-2026-F02B", "f02b-cargo", "f02b-vlcc-vessel", "VLCC", "308500.0", "f02b-sarta-port", "f02b-ittrs-port"),
+        ("SC-2026-F03A", "f03a-cargo", "f03a-afra-vessel", "Aframax", "114500.0", "f03a-trcey-port", "f03a-frfos-port"),
+        ("SC-2026-F03B", "f03b-cargo", "f03b-afra-vessel", "Aframax", "108200.0", "f03b-ushou-port", "f03b-esbil-port"),
+    ]
