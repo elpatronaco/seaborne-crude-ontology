@@ -17,3 +17,12 @@ docker run -d --name oops-tomcat -p 8080:8080 \
   -v "$PWD/target/oops-0.3.0-SNAPSHOT.war:/usr/local/tomcat/webapps/oops.war:ro" \
   tomcat:10.1-jdk21-temurin
 ```
+
+## Scan
+
+Through the webapp, open <http://localhost:8080/oops/> and paste `merged.rdf`.
+
+Caveats:
+
+- Pitfall P06 crashes in OOPS (`ConcurrentModificationException`), so the request excludes it: it is not evaluated.
+
