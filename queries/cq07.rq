@@ -1,0 +1,18 @@
+# CQ07: Which party must nominate the vessel under a contract?
+PREFIX sc: <https://w3id.org/seaborne-crude#>
+
+SELECT ?contractId ?rule ?vesselNominator
+WHERE {
+    ?contract sc:contractId ?contractId ;
+              sc:hasIncotermRule ?rule .
+    {
+        ?contract a sc:BuyerVesselNominationContract ;
+                  sc:hasBuyer ?vesselNominator .
+    }
+    UNION
+    {
+        ?contract a sc:SellerVesselNominationContract ;
+                  sc:hasSeller ?vesselNominator .
+    }
+}
+ORDER BY ?contractId

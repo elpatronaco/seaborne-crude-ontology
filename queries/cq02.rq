@@ -1,0 +1,22 @@
+# CQ02: Which party contracts and pays for freight and, where required, cargo insurance under a contract?
+PREFIX sc: <https://w3id.org/seaborne-crude#>
+
+SELECT ?contractId ?rule ?freightPayer ?insurancePayer
+WHERE {
+    ?contract sc:contractId ?contractId ;
+              sc:hasIncotermRule ?rule .
+    {
+        ?contract a sc:BuyerFreightContract ;
+                  sc:hasBuyer ?freightPayer .
+    }
+    UNION
+    {
+        ?contract a sc:SellerFreightContract ;
+                  sc:hasSeller ?freightPayer .
+    }
+    OPTIONAL {
+    ?contract a sc:SellerInsuredContract ;
+              sc:hasSeller ?insurancePayer .
+}
+}
+ORDER BY ?contractId

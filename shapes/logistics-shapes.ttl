@@ -1,0 +1,109 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sc: <https://w3id.org/seaborne-crude#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+sc:CQ06_LateNORShape a sh:NodeShape ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "Notice of Readiness was tendered after the cancelling date of the agreed laycan."@en ;
+            sh:prefixes sc:LogisticsPrefixes ;
+            sh:select """
+            SELECT $this ?norDate ?cancellingDate
+            WHERE {
+                $this sc:forCargo ?cargo ;
+                      sc:eventDate ?norDate .
+                ?cargo sc:hasLaycan/sc:laycanEndDate ?cancellingDate .
+                FILTER (?norDate > ?cancellingDate)
+            }
+        """ ] ;
+    sh:targetClass sc:NoticeOfReadiness .
+
+sc:CQ08_VesselNominationNoticeShape a sh:NodeShape ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "Vessel nomination breached the effective minimum notice period before laycan."@en ;
+            sh:prefixes sc:LogisticsPrefixes ;
+            sh:select """
+            SELECT DISTINCT $this ?nomDate ?laycanStart ?effectiveDays
+            WHERE {
+                $this sc:forCargo ?cargo ;
+                      sc:eventDate ?nomDate .
+                ?contract sc:hasCargo ?cargo ;
+                          sc:contractDate ?contractDate ;
+                          sc:incorporatesGTC/sc:nominationNoticeDays ?gtcDays .
+                ?cargo sc:hasLaycan/sc:laycanStartDate ?laycanStart .
+                OPTIONAL { ?contract sc:backedByRecap/sc:nominationNoticeDays ?recapDays . }
+                BIND(COALESCE(?recapDays, ?gtcDays) AS ?effectiveDays)
+                BIND(xsd:dateTime(CONCAT(STR(?laycanStart), "T00:00:00Z")) AS ?startDT)
+                BIND(xsd:dateTime(CONCAT(STR(?nomDate), "T00:00:00Z")) AS ?nomDT)
+                BIND(xsd:dateTime(CONCAT(STR(?contractDate), "T00:00:00Z")) AS ?contractDT)
+                BIND(STRDT(CONCAT("P", STR(?effectiveDays), "D"), xsd:dayTimeDuration) AS ?noticeDur)
+                FILTER ((?contractDT + ?noticeDur) <= ?startDT)
+                FILTER ((?nomDT + ?noticeDur) > ?startDT)
+            }
+        """ ] ;
+    sh:targetClass sc:VesselNomination .
+
+sc:CQ10_QuantityToleranceShape a sh:NodeShape ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "Cargo loaded or discharged quantity breached contracted tolerance or had a unit mismatch."@en ;
+            sh:prefixes sc:LogisticsPrefixes ;
+            sh:select """
+            SELECT DISTINCT $this ?contractVal ?actualVal ?tol
+            WHERE {
+                ?contract sc:hasCargo $this ;
+                          sc:hasContractedQuantity ?contractQty ;
+                          sc:operationalTolerancePercent ?tol .
+                ?contractQty sc:quantityValue ?contractVal ;
+                             sc:hasQuantityUnit ?contractUnit .
+                {
+                    ?contract a sc:SellerTransitRiskContract .
+                    $this sc:hasDischargedQuantity ?actualQty .
+                }
+                UNION
+                {
+                    ?contract a sc:BuyerTransitRiskContract .
+                    $this sc:hasLoadedQuantity ?actualQty .
+                }
+                ?actualQty sc:quantityValue ?actualVal ;
+                           sc:hasQuantityUnit ?actualUnit .
+                FILTER (
+                    ?actualUnit != ?contractUnit ||
+                    ABS(?actualVal - ?contractVal) > (?contractVal * ?tol / 100.0)
+                )
+            }
+        """ ] ;
+    sh:targetClass sc:Cargo .
+
+sc:CQ19_VesselDWTCapacityShape a sh:NodeShape ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "Contracted parcel quantity exceeds the deadweight tonnage (DWT) capacity of the assigned or nominated vessel."@en ;
+            sh:prefixes sc:LogisticsPrefixes ;
+            sh:select """
+            SELECT DISTINCT $this ?tonnes ?dwt
+            WHERE {
+                ?contract sc:hasCargo $this ;
+                          sc:hasContractedQuantity ?contractQty .
+                ?contractQty sc:quantityValue ?qtyVal ;
+                             sc:hasQuantityUnit ?unit .
+                {
+                    $this sc:carriedByVessel ?vessel .
+                }
+                UNION
+                {
+                    ?nom a sc:VesselNomination ;
+                         sc:forCargo $this ;
+                         sc:nominatesVessel ?vessel .
+                }
+                ?vessel sc:deadweightTonnage ?dwt .
+                BIND(IF(?unit = sc:Barrel, ?qtyVal / 7.33, ?qtyVal) AS ?tonnes)
+                FILTER (?tonnes > ?dwt)
+            }
+        """ ] ;
+    sh:targetClass sc:Cargo .
+
+sc:LogisticsPrefixes a owl:Ontology ;
+    sh:declare [ sh:namespace "https://w3id.org/seaborne-crude#"^^xsd:anyURI ;
+            sh:prefix "sc" ],
+        [ sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ;
+            sh:prefix "xsd" ] .
+

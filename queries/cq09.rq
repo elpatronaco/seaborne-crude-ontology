@@ -1,0 +1,15 @@
+# CQ09: Which cargoes travel on vessels of a given AFRA class (inferred from DWT), and between which load and discharge ports?
+PREFIX sc: <https://w3id.org/seaborne-crude#>
+
+SELECT ?contractId ?cargo ?vessel ?afraClass ?dwt ?loadPort ?dischargePort
+WHERE {
+    ?contract sc:contractId ?contractId ;
+              sc:hasCargo ?cargo .
+    ?cargo sc:carriedByVessel ?vessel ;
+           sc:hasLoadPort ?loadPort ;
+           sc:hasDischargePort ?dischargePort .
+    ?vessel a ?afraClass ;
+            sc:deadweightTonnage ?dwt .
+    FILTER (?afraClass IN (sc:Aframax, sc:Suezmax, sc:VLCC))
+}
+ORDER BY ?contractId

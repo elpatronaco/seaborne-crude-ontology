@@ -1,0 +1,192 @@
+@prefix ex: <https://w3id.org/seaborne-crude/examples#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sc: <https://w3id.org/seaborne-crude#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:f02a-cfr-spot-contract a sc:SpotContract ;
+    rdfs:label "CFR Spot Contract SC-2026-F02A"@en ;
+    sc:backedByRecap ex:f02a-recap ;
+    sc:contractDate "2026-07-01"^^xsd:date ;
+    sc:contractId "SC-2026-F02A" ;
+    sc:hasBuyer ex:f02a-buyer ;
+    sc:hasCargo ex:f02a-cargo ;
+    sc:hasContractedQuantity ex:f02a-contracted-qty ;
+    sc:hasIncotermRule sc:CFR ;
+    sc:hasQualitySpecification ex:f02a-guar-spec,
+        ex:f02a-typ-spec ;
+    sc:hasSeller ex:f02a-seller ;
+    sc:incorporatesGTC ex:f02a-gtc ;
+    sc:operationalTolerancePercent 5.0 .
+
+ex:f02a-vessel-nomination a sc:VesselNomination ;
+    rdfs:label "Vessel Nomination — MT Aegean Horizon"@en ;
+    sc:eventDate "2026-07-14"^^xsd:date ;
+    sc:forCargo ex:f02a-cargo ;
+    sc:nominatesVessel ex:f02a-suez-vessel .
+
+ex:f02a-vessel-nor a sc:NoticeOfReadiness ;
+    rdfs:label "NOR — MT Aegean Horizon"@en ;
+    sc:eventDate "2026-07-24"^^xsd:date ;
+    sc:forCargo ex:f02a-cargo .
+
+ex:f02b-cif-spot-contract a sc:SpotContract ;
+    rdfs:label "CIF Spot Contract SC-2026-F02B"@en ;
+    sc:backedByRecap ex:f02b-recap ;
+    sc:contractDate "2026-07-25"^^xsd:date ;
+    sc:contractId "SC-2026-F02B" ;
+    sc:hasBuyer ex:f02b-buyer ;
+    sc:hasCargo ex:f02b-cargo ;
+    sc:hasContractedQuantity ex:f02b-contracted-qty ;
+    sc:hasIncotermRule sc:CIF ;
+    sc:hasQualitySpecification ex:f02b-guar-spec ;
+    sc:hasSeller ex:f02b-seller ;
+    sc:incorporatesGTC ex:f02b-gtc ;
+    sc:operationalTolerancePercent 5.0 .
+
+ex:f02b-vessel-nomination a sc:VesselNomination ;
+    rdfs:label "Vessel Nomination — MT Al-Rawdah"@en ;
+    sc:eventDate "2026-08-11"^^xsd:date ;
+    sc:forCargo ex:f02b-cargo ;
+    sc:nominatesVessel ex:f02b-vlcc-vessel .
+
+ex:f02b-vessel-nor a sc:NoticeOfReadiness ;
+    rdfs:label "NOR — MT Al-Rawdah"@en ;
+    sc:eventDate "2026-08-15"^^xsd:date ;
+    sc:forCargo ex:f02b-cargo .
+
+ex:f02a-buyer a sc:Party ;
+    rdfs:label "Levante Refining SA"@en .
+
+ex:f02a-contracted-qty a sc:CargoQuantity ;
+    rdfs:label "Contracted Parcel SC-2026-F02A"@en ;
+    sc:hasQuantityUnit sc:Barrel ;
+    sc:quantityValue 1000000.0 .
+
+ex:f02a-escar-port a sc:Port ;
+    rdfs:label "Cartagena"@en ;
+    skos:altLabel "ESCAR" .
+
+ex:f02a-gtc a sc:GTC ;
+    rdfs:label "EuroMed Crude GTC 2015"@en ;
+    sc:hasIncotermEdition sc:Incoterms2010 ;
+    sc:nominationNoticeDays 8 .
+
+ex:f02a-guar-spec a sc:GuaranteedSpecification ;
+    rdfs:label "Guaranteed Quality Spec SC-2026-F02A"@en ;
+    sc:maxAPIGravity 34.0 ;
+    sc:maxSulfurContent 1.80 ;
+    sc:minAPIGravity 28.0 .
+
+ex:f02a-iqbsr-port a sc:Port ;
+    rdfs:label "Basrah"@en ;
+    skos:altLabel "IQBSR" .
+
+ex:f02a-laycan a sc:Laycan ;
+    time:hasBeginning ex:f02a-laycan-start ;
+    time:hasEnd ex:f02a-laycan-end ;
+    sc:laycanEndDate "2026-07-23"^^xsd:date ;
+    sc:laycanStartDate "2026-07-20"^^xsd:date .
+
+ex:f02a-laycan-end a time:Instant ;
+    time:inXSDDate "2026-07-23"^^xsd:date .
+
+ex:f02a-laycan-start a time:Instant ;
+    time:inXSDDate "2026-07-20"^^xsd:date .
+
+ex:f02a-loaded-qty a sc:CargoQuantity ;
+    rdfs:label "Loaded B/L Quantity SC-2026-F02A"@en ;
+    sc:hasQuantityUnit sc:Barrel ;
+    sc:quantityValue 1018450.0 .
+
+ex:f02a-recap a sc:DealRecap ;
+    rdfs:label "Deal Recap SC-2026-F02A"@en ;
+    sc:hasIncotermEdition sc:Incoterms2020 ;
+    sc:nominationNoticeDays 5 .
+
+ex:f02a-seller a sc:Party ;
+    rdfs:label "Mesopotamia Energy Trading FZCO"@en .
+
+ex:f02a-typ-spec a sc:TypicalSpecification ;
+    rdfs:label "Typical Quality Spec SC-2026-F02A"@en ;
+    sc:typicalAPIGravity 32.5 ;
+    sc:typicalSulfurContent 1.10 .
+
+ex:f02b-buyer a sc:Party ;
+    rdfs:label "Adriatic Refining SpA"@en .
+
+ex:f02b-contracted-qty a sc:CargoQuantity ;
+    rdfs:label "Contracted Parcel SC-2026-F02B"@en ;
+    sc:hasQuantityUnit sc:Barrel ;
+    sc:quantityValue 2000000.0 .
+
+ex:f02b-gtc a sc:GTC ;
+    rdfs:label "Arabian Gulf CIF GTC 2014"@en ;
+    sc:hasIncotermEdition sc:Incoterms2010 ;
+    sc:nominationNoticeDays 10 .
+
+ex:f02b-guar-spec a sc:GuaranteedSpecification ;
+    rdfs:label "Guaranteed Quality Spec SC-2026-F02B"@en ;
+    sc:maxSulfurContent 1.50 ;
+    sc:minAPIGravity 24.0 .
+
+ex:f02b-ittrs-port a sc:Port ;
+    rdfs:label "Trieste"@en ;
+    skos:altLabel "ITTRS" .
+
+ex:f02b-laycan a sc:Laycan ;
+    time:hasBeginning ex:f02b-laycan-start ;
+    time:hasEnd ex:f02b-laycan-end ;
+    sc:laycanEndDate "2026-08-17"^^xsd:date ;
+    sc:laycanStartDate "2026-08-15"^^xsd:date .
+
+ex:f02b-laycan-end a time:Instant ;
+    time:inXSDDate "2026-08-17"^^xsd:date .
+
+ex:f02b-laycan-start a time:Instant ;
+    time:inXSDDate "2026-08-15"^^xsd:date .
+
+ex:f02b-loaded-qty a sc:CargoQuantity ;
+    rdfs:label "Loaded B/L Quantity SC-2026-F02B"@en ;
+    sc:hasQuantityUnit sc:Barrel ;
+    sc:quantityValue 1847200.0 .
+
+ex:f02b-recap a sc:DealRecap ;
+    rdfs:label "Deal Recap SC-2026-F02B"@en .
+
+ex:f02b-sarta-port a sc:Port ;
+    rdfs:label "Ras Tanura"@en ;
+    skos:altLabel "SARTA" .
+
+ex:f02b-seller a sc:Party ;
+    rdfs:label "Gulf Coast Petroleum Trading"@en .
+
+ex:f02a-suez-vessel a sc:Vessel ;
+    rdfs:label "MT Aegean Horizon"@en ;
+    sc:deadweightTonnage 156400.0 .
+
+ex:f02b-vlcc-vessel a sc:Vessel ;
+    rdfs:label "MT Al-Rawdah"@en ;
+    sc:deadweightTonnage 308500.0 .
+
+ex:f02a-cargo a sc:Cargo ;
+    rdfs:label "Basrah Medium Cargo"@en ;
+    sc:carriedByVessel ex:f02a-suez-vessel ;
+    sc:hasDischargePort ex:f02a-escar-port ;
+    sc:hasLaycan ex:f02a-laycan ;
+    sc:hasLoadPort ex:f02a-iqbsr-port ;
+    sc:hasLoadedQuantity ex:f02a-loaded-qty ;
+    sc:measuredAPIGravity 31.0 ;
+    sc:measuredSulfurContent 1.45 .
+
+ex:f02b-cargo a sc:Cargo ;
+    rdfs:label "Arab Heavy Cargo"@en ;
+    sc:carriedByVessel ex:f02b-vlcc-vessel ;
+    sc:hasDischargePort ex:f02b-ittrs-port ;
+    sc:hasLaycan ex:f02b-laycan ;
+    sc:hasLoadPort ex:f02b-sarta-port ;
+    sc:hasLoadedQuantity ex:f02b-loaded-qty ;
+    sc:measuredAPIGravity 21.5 ;
+    sc:measuredSulfurContent 2.10 .
+

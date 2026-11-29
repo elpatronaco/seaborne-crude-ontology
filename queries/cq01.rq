@@ -1,0 +1,20 @@
+# CQ01: Which party bears sea-transit risk for a cargo under its contract?
+PREFIX sc: <https://w3id.org/seaborne-crude#>
+
+SELECT ?contractId ?cargo ?rule ?riskBearer ?riskTransferPoint
+WHERE {
+    ?contract sc:contractId ?contractId ;
+              sc:hasCargo ?cargo ;
+              sc:hasIncotermRule ?rule .
+    ?rule sc:riskTransferPoint ?riskTransferPoint .
+    {
+        ?contract a sc:BuyerTransitRiskContract ;
+                  sc:hasBuyer ?riskBearer .
+    }
+    UNION
+    {
+        ?contract a sc:SellerTransitRiskContract ;
+                  sc:hasSeller ?riskBearer .
+    }
+}
+ORDER BY ?contractId

@@ -1,0 +1,14 @@
+# CQ03: Which Incoterms edition governs each contract, and which contracts override their GT&Cs default?
+PREFIX sc: <https://w3id.org/seaborne-crude#>
+
+SELECT DISTINCT ?contractId ?effectiveEdition ?gtcEdition ?overridesGTC
+WHERE {
+    ?contract sc:contractId ?contractId ;
+              sc:incorporatesGTC/sc:hasIncotermEdition ?gtcEdition .
+    OPTIONAL {
+        ?contract sc:backedByRecap/sc:hasIncotermEdition ?recapEdition .
+    }
+    BIND(COALESCE(?recapEdition, ?gtcEdition) AS ?effectiveEdition)
+    BIND(BOUND(?recapEdition) && (?recapEdition != ?gtcEdition) AS ?overridesGTC)
+}
+ORDER BY ?contractId

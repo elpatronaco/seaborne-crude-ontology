@@ -1,0 +1,49 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sc: <https://w3id.org/seaborne-crude#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+sc:CQ11_GuaranteedAPIShape a sh:NodeShape ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "Cargo measured API gravity is outside the contract's guaranteed limits."@en ;
+            sh:prefixes sc:QualityPrefixes ;
+            sh:select """
+            SELECT $this ?api ?minAPI ?maxAPI
+            WHERE {
+                ?contract sc:hasCargo $this ;
+                  sc:hasQualitySpecification ?spec .
+                ?spec a sc:GuaranteedSpecification .
+                $this sc:measuredAPIGravity ?api .
+                OPTIONAL { ?spec sc:minAPIGravity ?minAPI . }
+                OPTIONAL { ?spec sc:maxAPIGravity ?maxAPI . }
+
+                FILTER (
+                  (BOUND(?minAPI) && ?api < ?minAPI) ||
+                  (BOUND(?maxAPI) && ?api > ?maxAPI)
+                )
+            }
+        """ ] ;
+    sh:targetClass sc:Cargo .
+
+sc:CQ12_GuaranteedSulfurShape a sh:NodeShape ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "Cargo measured sulfur content is outside the contract's guaranteed limits."@en ;
+            sh:prefixes sc:QualityPrefixes ;
+            sh:select """
+            SELECT $this ?sulfur ?maxSulfurContent
+            WHERE {
+                ?contract sc:hasCargo $this ;
+                  sc:hasQualitySpecification ?spec .
+                ?spec a sc:GuaranteedSpecification ;
+                  sc:maxSulfurContent ?maxSulfurContent .
+                $this sc:measuredSulfurContent ?sulfur .
+
+                FILTER (?sulfur > ?maxSulfurContent)
+            }
+        """ ] ;
+    sh:targetClass sc:Cargo .
+
+sc:QualityPrefixes a owl:Ontology ;
+    sh:declare [ sh:namespace "https://w3id.org/seaborne-crude#"^^xsd:anyURI ;
+            sh:prefix "sc" ] .
+

@@ -1,0 +1,26 @@
+# CQ13: Which cargoes deviate from typical quality values while still meeting all guaranteed limits?
+PREFIX sc: <https://w3id.org/seaborne-crude#>
+
+SELECT ?contractId ?cargo ?api ?typicalAPI ?sulfur ?typicalSulfur
+WHERE {
+    ?contract sc:contractId ?contractId ;
+              sc:hasCargo ?cargo ;
+              sc:hasQualitySpecification ?typSpec ;
+              sc:hasQualitySpecification ?guarSpec .
+    ?cargo sc:measuredAPIGravity ?api ;
+           sc:measuredSulfurContent ?sulfur .
+    ?typSpec a sc:TypicalSpecification ;
+             sc:typicalAPIGravity ?typicalAPI ;
+             sc:typicalSulfurContent ?typicalSulfur .
+    ?guarSpec a sc:GuaranteedSpecification .
+    OPTIONAL { ?guarSpec sc:minAPIGravity ?minAPI . }
+    OPTIONAL { ?guarSpec sc:maxAPIGravity ?maxAPI . }
+    OPTIONAL { ?guarSpec sc:maxSulfurContent ?maxSulfur . }
+    FILTER (?api != ?typicalAPI || ?sulfur != ?typicalSulfur)
+    FILTER (
+        (!BOUND(?minAPI) || ?api >= ?minAPI) &&
+        (!BOUND(?maxAPI) || ?api <= ?maxAPI) &&
+        (!BOUND(?maxSulfur) || ?sulfur <= ?maxSulfur)
+    )
+}
+ORDER BY ?contractId
