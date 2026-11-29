@@ -19,6 +19,9 @@ g = Graph()
 for f in sorted((ROOT / "ontology").glob("*.ttl")):
     g.parse(f, format="turtle")
 
+# oops cannot resolve w3id imports
+g.remove((None, OWL.imports, None))
+
 g.serialize(out / "merged.rdf", format="xml")
 body = (out / "merged.rdf").read_text(encoding="utf-8")
 (out / "oops-request.xml").write_text(
