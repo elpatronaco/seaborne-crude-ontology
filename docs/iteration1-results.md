@@ -92,3 +92,36 @@ Each dataset is materialized with ROBOT + HermiT (`SubClass EquivalentClass Clas
 | CQ19 | SHACL-SPARQL | `shapes/logistics-shapes.ttl` | Pass |
 
 **Iteration 1:** 15 / 15 in-scope Competency Questions passing.
+
+
+---
+
+## 5. Automated Test Suite
+
+```bash
+.venv/bin/pytest -v
+```
+
+- **Result:** **45 passed**.
+
+### Inspecting individual SPARQL queries
+
+This script `scripts/run_cq.py` can be used to verify individual queries persisted here `queries/*.rq`.
+
+**Usage**
+```sh
+.venv/bin/python scripts/run_cq.py <path_to_query>
+```
+
+**Example output**
+```sh
+.venv/bin/python scripts/run_cq.py queries/cq01.rq
+
+contractId | cargo | rule | riskBearer | riskTransferPoint
+SC-2026-F01 | f01-sweet-crude-cargo | FOB | f01-buyer | OnBoardAtLoadPort
+SC-2026-F02A | f02a-cargo | CFR | f02a-buyer | OnBoardAtLoadPort
+SC-2026-F02B | f02b-cargo | CIF | f02b-buyer | OnBoardAtLoadPort
+SC-2026-F03A | f03a-cargo | DAP | f03a-seller | ArrivalAtDestination
+SC-2026-F03B | f03b-cargo | DAP | f03b-seller | ArrivalAtDestination
+```
+
