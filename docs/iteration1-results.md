@@ -49,7 +49,11 @@ tools/robot merge --catalog ontology/catalog-v001.xml --input ontology/seaborne-
 | `FunctionalObjectProperty` axioms | 21 |
 | `FunctionalDataProperty` axioms | 16 |
 
-- **HermiT satisfiability:** 0 unsatisfiable classes.
+- **HermiT satisfiability:** 0 unsatisfiable classes, verified via:
+  ```bash
+  tools/robot merge --catalog ontology/catalog-v001.xml --input ontology/seaborne-crude.ttl \
+    reason --reasoner HermiT --output /tmp/sc-reasoned.ttl
+  ```
 - **Offline resolution:** All `owl:imports` resolve offline through `ontology/catalog-v001.xml`.
 - **Bilingual metadata:** 100% of `sc` classes carry `@en` and `@es` `rdfs:label` and/or `skos:definition`.
 
@@ -57,7 +61,13 @@ tools/robot merge --catalog ontology/catalog-v001.xml --input ontology/seaborne-
 
 ## 3. Synthetic Datasets & SHACL Validation (`F01`–`F03`)
 
-Each dataset is materialized with ROBOT + HermiT (`SubClass EquivalentClass ClassAssertion`, `--include-indirect true`) and validated with `pyshacl` against `shapes/contract-shapes.ttl`, `shapes/quality-shapes.ttl`, and `shapes/logistics-shapes.ttl`.
+Each dataset is materialized and checked for consistency with ROBOT + HermiT and validated with `pyshacl` against materialized SHACL shapes in `shapes/*.ttl`:
+
+```bash
+tools/robot merge --catalog ontology/catalog-v001.xml \
+  --input ontology/seaborne-crude.ttl --input data/<dataset>.ttl \
+  reason --reasoner HermiT --output /tmp/sc-dataset-reasoned.ttl
+```
 
 | Dataset | Trades | Expected Violations | Actual Violations | Breaches Verified |
 |---|---|---|---|---|
