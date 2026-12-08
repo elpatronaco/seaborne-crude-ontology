@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$title_en</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <p class="doc-type">$spec_label</p>
+    <h1>$title_en</h1>
+    <p class="subtitle" lang="es">$title_es</p>
+    <dl class="meta">
+      <div class="meta-row">
+        <dt>Canonical IRI</dt>
+        <dd><code>$canonical_iri</code></dd>
+      </div>
+$version_iri_row      <div class="meta-row">
+        <dt>Namespace</dt>
+        <dd><code>$ns_uri</code> (prefix <code>$prefix:</code>)</dd>
+      </div>
+      <div class="meta-row">
+        <dt>Version</dt>
+        <dd><code>$version</code> (<a href="./seaborne-crude.ttl">Turtle</a> / <a href="./seaborne-crude.rdf">RDF/XML</a> / <a href="./seaborne-crude.jsonld">JSON-LD</a>)</dd>
+      </div>
+      <div class="meta-row">
+        <dt>Author</dt>
+        <dd>$creator</dd>
+      </div>
+      <div class="meta-row">
+        <dt>License</dt>
+        <dd><a href="$license_iri">CC BY 4.0</a> (ontology) / MIT (repository tooling)</dd>
+      </div>
+      <div class="meta-row">
+        <dt>Source</dt>
+        <dd><a href="https://github.com/elpatronaco/seaborne-crude-ontology">github.com/elpatronaco/seaborne-crude-ontology</a></dd>
+      </div>
+    </dl>
+  </header>
+
+  <main>
+    <section aria-labelledby="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p>$desc_en</p>
+      <p class="lang-es" lang="es">$desc_es</p>
+    </section>
+
+    <section aria-labelledby="modules">
+      <h2 id="modules">Modules</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Module</th>
+              <th>Description</th>
+              <th>Serializations</th>
+            </tr>
+          </thead>
+          <tbody>
+$rows_html
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Content negotiation via <a href="$canonical_iri">$canonical_iri</a> (Accept: text/turtle, application/rdf+xml, application/ld+json, or text/html).
+  </footer>
+</body>
+</html>
