@@ -2,21 +2,29 @@
 # MIT License — Copyright (c) 2026 Pau Colomé
 """Merge ontology/*.ttl into one RDF/XML file for OOPS!.
 
-Usage: .venv/bin/python scripts/merge_for_oops.py [out_dir]   (default: build/oops)
+Usage: .venv/bin/python scripts/merge_for_oops.py [--root DIR] [--out DIR]
 Writes merged.rdf (webapp/CLI input) and oops-request.xml (REST input).
 """
 
+import argparse
 from pathlib import Path
-import sys
 
 from rdflib import Graph, OWL
 
-ROOT = Path(__file__).resolve().parent.parent
-out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "build" / "oops"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+parser = argparse.ArgumentParser(description="Merge ontology/*.ttl into RDF/XML for OOPS!.")
+parser.add_argument("--root", default="ontology", help="Ontology directory (default: ontology)")
+parser.add_argument("--out", default="build/oops", help="Output directory (default: build/oops)")
+args = parser.parse_args()
+
+ontology_dir = REPO_ROOT / args.root
+out = REPO_ROOT / args.out
 out.mkdir(parents=True, exist_ok=True)
 
 g = Graph()
-for f in sorted((ROOT / "ontology").glob("*.ttl")):
+
+for f in sorted(ontology_dir.glob("*.ttl")):
     g.parse(f, format="turtle")
 
 # oops cannot resolve w3id imports
