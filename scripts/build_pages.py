@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # MIT License — Copyright (c) 2026 Pau Colomé
-"""Build static GitHub Pages serializations for the Seaborne-Traded Crude Oil Ontology.
+"""Build static GitHub Pages output for the Seaborne-Traded Crude Oil Ontology.
 
-Generates Turtle (.ttl), RDF/XML (.rdf), and JSON-LD (.jsonld) outputs
-at both the root and the versioned (<version>/) directory.
+Generates Turtle (.ttl), RDF/XML (.rdf), JSON-LD (.jsonld), and an HTML
+specification page at both the root and the versioned (<version>/) directory.
 
 Usage: .venv/bin/python scripts/build_pages.py [--out DIR]
 """
@@ -11,14 +11,17 @@ Usage: .venv/bin/python scripts/build_pages.py [--out DIR]
 from __future__ import annotations
 
 import argparse
+import html
 import shutil
 from pathlib import Path
+from string import Template
 
 from rdflib import Graph, Namespace, OWL, RDF
 from rdflib.namespace import DCTERMS
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ONTOLOGY_DIR = REPO_ROOT / "ontology"
+TEMPLATE_DIR = Path(__file__).resolve().parent / "templates"
 VANN = Namespace("http://purl.org/vocab/vann/")
 CANONICAL_IRI = "https://w3id.org/seaborne-crude"
 
@@ -39,6 +42,18 @@ def _pick_lang_map(graph: Graph, subject, predicate) -> dict[str, str]:
         (getattr(obj, "language", None) or ""): str(obj)
         for obj in graph.objects(subject, predicate)
     }
+
+
+def _short_module_title(title: str) -> str:
+    """Strip redundant ontology name prefix from module titles."""
+    for prefix in (
+        "Seaborne-Traded Crude Oil Ontology: ",
+        "Seaborne-Traded Crude Oil Ontology — ",
+        "Seaborne-Traded Crude Oil Ontology - ",
+    ):
+        if title.startswith(prefix):
+            return title[len(prefix) :]
+    return title
 
 
 def _extract_module_info(ttl_path: Path) -> tuple[Graph, dict[str, str]]:
@@ -69,8 +84,48 @@ def _extract_module_info(ttl_path: Path) -> tuple[Graph, dict[str, str]]:
     }
 
 
+def _render_html(template: Template, modules: list[dict[str, str]], version: str, is_snapshot: bool) -> str:
+    """Render the HTML specification template for a release or snapshot."""
+    root = modules[0]
+    kind = "Snapshot" if is_snapshot else "Version"
+    rows_html = "\n".join(
+        f'          <tr>\n'
+        f'            <td class="col-module"><span class="mod-title">{html.escape(_short_module_title(m["title_en"]))}</span>'
+        f'<code class="mod-iri">{html.escape(m["iri"])}</code></td>\n'
+        f'            <td class="col-desc">{html.escape(m["desc_en"])}</td>\n'
+        f'            <td class="col-fmt"><a href="./{html.escape(m["name"])}.ttl">Turtle</a> / '
+        f'<a href="./{html.escape(m["name"])}.rdf">RDF/XML</a> / '
+        f'<a href="./{html.escape(m["name"])}.jsonld">JSON-LD</a></td>\n'
+        f'          </tr>'
+        for m in modules
+    )
+    version_iri_row = (
+        f'      <div class="meta-row">\n'
+        f'        <dt>Version IRI</dt>\n'
+        f'        <dd><code>{html.escape(root["version_iri"])}</code></dd>\n'
+        f'      </div>\n'
+        if root["version_iri"]
+        else ""
+    )
+
+    return template.substitute(
+        spec_label=f"OWL 2 DL Ontology Specification, {kind} {html.escape(version)}",
+        title_en=html.escape(root["title_en"]),
+        title_es=html.escape(root["title_es"]),
+        version_iri_row=version_iri_row,
+        ns_uri=html.escape(root["ns_uri"]),
+        prefix=html.escape(root["prefix"]),
+        version=html.escape(version),
+        creator=html.escape(root["creator"]),
+        license_iri=html.escape(root["license_iri"]),
+        desc_en=html.escape(root["desc_en"]),
+        desc_es=html.escape(root["desc_es"]),
+        rows_html=rows_html,
+    )
+
+
 def build_pages(out_dir: Path) -> None:
-    """Build serializations into out_dir."""
+    """Build serializations and landing pages into out_dir."""
     if out_dir.exists():
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -87,7 +142,14 @@ def build_pages(out_dir: Path) -> None:
     version_dir = out_dir / version
     version_dir.mkdir(parents=True, exist_ok=True)
 
-    for target_dir in (out_dir, version_dir):
+    template = Template((TEMPLATE_DIR / "index.html").read_text(encoding="utf-8"))
+    modules = [info for _, _, info in parsed]
+
+    for target_dir, is_snapshot in ((out_dir, False), (version_dir, True)):
+        (target_dir / "index.html").write_text(
+            _render_html(template, modules, version, is_snapshot=is_snapshot),
+            encoding="utf-8",
+        )
         for ttl_path, graph, info in parsed:
             stem = info["name"]
             shutil.copy2(ttl_path, target_dir / f"{stem}.ttl")
