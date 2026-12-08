@@ -113,6 +113,7 @@ def _render_html(template: Template, modules: list[dict[str, str]], version: str
         title_en=html.escape(root["title_en"]),
         title_es=html.escape(root["title_es"]),
         version_iri_row=version_iri_row,
+        canonical_iri=CANONICAL_IRI,
         ns_uri=html.escape(root["ns_uri"]),
         prefix=html.escape(root["prefix"]),
         version=html.escape(version),
@@ -143,9 +144,11 @@ def build_pages(out_dir: Path) -> None:
     version_dir.mkdir(parents=True, exist_ok=True)
 
     template = Template((TEMPLATE_DIR / "index.html").read_text(encoding="utf-8"))
+    css_path = TEMPLATE_DIR / "style.css"
     modules = [info for _, _, info in parsed]
 
     for target_dir, is_snapshot in ((out_dir, False), (version_dir, True)):
+        shutil.copy2(css_path, target_dir / "style.css")
         (target_dir / "index.html").write_text(
             _render_html(template, modules, version, is_snapshot=is_snapshot),
             encoding="utf-8",
