@@ -34,6 +34,21 @@ MODULE_ORDER = [
     "alignments",
     "entities",
 ]
+PROTECTED_DIRS = (
+    ".git",
+    ".github",
+    ".venv",
+    "citations",
+    "data",
+    "docs",
+    "mappings",
+    "ontology",
+    "queries",
+    "scripts",
+    "shapes",
+    "tests",
+    "tools",
+)
 
 
 def _pick_lang_map(graph: Graph, subject, predicate) -> dict[str, str]:
@@ -125,8 +140,22 @@ def _render_html(template: Template, modules: list[dict[str, str]], version: str
     )
 
 
+def _validate_out_dir(out_dir: Path) -> Path:
+    """Resolve out_dir and reject the repo root, its ancestors, and source dirs."""
+    resolved = out_dir.resolve()
+    repo_root = REPO_ROOT.resolve()
+    if repo_root.is_relative_to(resolved):
+        raise ValueError(f"Refusing to overwrite repository root or ancestor: {resolved}")
+    for name in PROTECTED_DIRS:
+        protected = (repo_root / name).resolve()
+        if resolved.is_relative_to(protected):
+            raise ValueError(f"Refusing to overwrite protected directory: {resolved}")
+    return resolved
+
+
 def build_pages(out_dir: Path) -> None:
     """Build serializations and landing pages into out_dir."""
+    out_dir = _validate_out_dir(out_dir)
     if out_dir.exists():
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
