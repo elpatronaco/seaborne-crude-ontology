@@ -27,8 +27,18 @@ sc:carriedByVessel a owl:FunctionalProperty,
         "transportado por buque"@es ;
     rdfs:domain sc:Cargo ;
     rdfs:range sc:Vessel ;
+    owl:inverseOf sc:carriesCargo ;
     skos:definition "Links a crude oil cargo to the vessel carrying it."@en,
         "Vincula un cargamento de crudo con el buque que lo transporta."@es .
+
+sc:carriesCargo a owl:ObjectProperty ;
+    rdfs:label "carries cargo"@en,
+        "transporta carga"@es ;
+    rdfs:domain sc:Vessel ;
+    rdfs:range sc:Cargo ;
+    owl:inverseOf sc:carriedByVessel ;
+    skos:definition "Links a vessel to a crude oil cargo it carries."@en,
+        "Vincula un buque con un cargamento de crudo que transporta."@es .
 
 sc:eventDate a owl:DatatypeProperty,
         owl:FunctionalProperty ;
@@ -45,16 +55,36 @@ sc:forCargo a owl:FunctionalProperty,
         "para el cargamento"@es ;
     rdfs:domain sc:LogisticsEvent ;
     rdfs:range sc:Cargo ;
+    owl:inverseOf sc:hasLogisticsEvent ;
     skos:definition "Links an operational logistics event to the crude oil cargo it concerns."@en,
         "Vincula un evento logístico operativo con el cargamento de crudo al que corresponde."@es .
+
+sc:hasLogisticsEvent a owl:ObjectProperty ;
+    rdfs:label "has logistics event"@en,
+        "tiene evento logístico"@es ;
+    rdfs:domain sc:Cargo ;
+    rdfs:range sc:LogisticsEvent ;
+    owl:inverseOf sc:forCargo ;
+    skos:definition "Links a crude oil cargo to an operational logistics event concerning it."@en,
+        "Vincula un cargamento de crudo con un evento logístico operativo que le corresponde."@es .
 
 sc:hasCargo a owl:ObjectProperty ;
     rdfs:label "has cargo"@en,
         "tiene carga"@es ;
     rdfs:domain sc:PhysicalCrudeContract ;
     rdfs:range sc:Cargo ;
+    owl:inverseOf sc:isCargoOf ;
     skos:definition "Reference to the cargo loaded on the vessel"@en,
         "Referencia a la carga cargada en el buque"@es .
+
+sc:isCargoOf a owl:ObjectProperty ;
+    rdfs:label "is cargo of"@en,
+        "es carga de"@es ;
+    rdfs:domain sc:Cargo ;
+    rdfs:range sc:PhysicalCrudeContract ;
+    owl:inverseOf sc:hasCargo ;
+    skos:definition "Links a crude oil cargo to the physical crude oil sales contract under which it is traded."@en,
+        "Vincula un cargamento de crudo con el contrato físico de compraventa bajo el cual se comercializa."@es .
 
 sc:hasDischargedQuantity a owl:FunctionalProperty,
         owl:ObjectProperty ;
@@ -62,8 +92,18 @@ sc:hasDischargedQuantity a owl:FunctionalProperty,
         "tiene cantidad descargada"@es ;
     rdfs:domain sc:Cargo ;
     rdfs:range sc:CargoQuantity ;
+    owl:inverseOf sc:isDischargedQuantityOf ;
     skos:definition "Reference to the outturn quantity of cargo discharged from the vessel at destination."@en,
         "Referencia a la cantidad descargada del cargamento del buque en destino."@es .
+
+sc:isDischargedQuantityOf a owl:ObjectProperty ;
+    rdfs:label "is discharged quantity of"@en,
+        "es cantidad descargada de"@es ;
+    rdfs:domain sc:CargoQuantity ;
+    rdfs:range sc:Cargo ;
+    owl:inverseOf sc:hasDischargedQuantity ;
+    skos:definition "Links an outturn cargo quantity to the crude oil cargo discharged at destination."@en,
+        "Vincula una cantidad descargada con el cargamento de crudo descargado en destino."@es .
 
 sc:hasLaycan a owl:FunctionalProperty,
         owl:ObjectProperty ;
@@ -71,8 +111,18 @@ sc:hasLaycan a owl:FunctionalProperty,
         "tiene laycan"@es ;
     rdfs:domain sc:Cargo ;
     rdfs:range sc:Laycan ;
+    owl:inverseOf sc:isLaycanOf ;
     skos:definition "Links a crude oil cargo to its agreed laycan window."@en,
         "Vincula un cargamento de crudo con su ventana temporal de laycan acordada."@es .
+
+sc:isLaycanOf a owl:ObjectProperty ;
+    rdfs:label "is laycan of"@en,
+        "es laycan de"@es ;
+    rdfs:domain sc:Laycan ;
+    rdfs:range sc:Cargo ;
+    owl:inverseOf sc:hasLaycan ;
+    skos:definition "Links an agreed laycan window to the crude oil cargo it governs."@en,
+        "Vincula una ventana temporal de laycan acordada con el cargamento de crudo al que aplica."@es .
 
 sc:hasLoadPort a owl:FunctionalProperty,
         owl:ObjectProperty ;
@@ -80,9 +130,19 @@ sc:hasLoadPort a owl:FunctionalProperty,
         "tiene puerto de carga"@es ;
     rdfs:domain sc:Cargo ;
     rdfs:range sc:Port ;
+    owl:inverseOf sc:isLoadPortOf ;
     owl:propertyDisjointWith sc:hasDischargePort ;
     skos:definition "Links a crude oil cargo to the port where it is loaded."@en,
         "Vincula un cargamento de crudo con el puerto donde se carga."@es .
+
+sc:isLoadPortOf a owl:ObjectProperty ;
+    rdfs:label "is load port of"@en,
+        "es puerto de carga de"@es ;
+    rdfs:domain sc:Port ;
+    rdfs:range sc:Cargo ;
+    owl:inverseOf sc:hasLoadPort ;
+    skos:definition "Links a port to a crude oil cargo loaded there."@en,
+        "Vincula un puerto con un cargamento de crudo cargado en él."@es .
 
 sc:hasLoadedQuantity a owl:FunctionalProperty,
         owl:ObjectProperty ;
@@ -90,8 +150,18 @@ sc:hasLoadedQuantity a owl:FunctionalProperty,
         "tiene cantidad cargada"@es ;
     rdfs:domain sc:Cargo ;
     rdfs:range sc:CargoQuantity ;
+    owl:inverseOf sc:isLoadedQuantityOf ;
     skos:definition "Reference to the quantity of cargo loaded on the vessel"@en,
         "Referencia a la cantidad de cargamento cargado en el buque"@es .
+
+sc:isLoadedQuantityOf a owl:ObjectProperty ;
+    rdfs:label "is loaded quantity of"@en,
+        "es cantidad cargada de"@es ;
+    rdfs:domain sc:CargoQuantity ;
+    rdfs:range sc:Cargo ;
+    owl:inverseOf sc:hasLoadedQuantity ;
+    skos:definition "Links a loaded cargo quantity to the crude oil cargo loaded onto the vessel."@en,
+        "Vincula una cantidad cargada con el cargamento de crudo embarcado en el buque."@es .
 
 sc:laycanEndDate a owl:DatatypeProperty,
         owl:FunctionalProperty ;
@@ -117,8 +187,18 @@ sc:nominatesVessel a owl:FunctionalProperty,
         "nomina buque"@es ;
     rdfs:domain sc:VesselNomination ;
     rdfs:range sc:Vessel ;
+    owl:inverseOf sc:isNominatedBy ;
     skos:definition "Links a vessel nomination event to the vessel nominated for the cargo."@en,
         "Vincula un evento de nominación de buque con el buque nominado para el cargamento."@es .
+
+sc:isNominatedBy a owl:ObjectProperty ;
+    rdfs:label "is nominated by"@en,
+        "es nominado por"@es ;
+    rdfs:domain sc:Vessel ;
+    rdfs:range sc:VesselNomination ;
+    owl:inverseOf sc:nominatesVessel ;
+    skos:definition "Links a vessel to a vessel nomination event designating it for a cargo."@en,
+        "Vincula un buque con un evento de nominación de buque que lo designa para un cargamento."@es .
 
 <https://w3id.org/seaborne-crude/logistics> a owl:Ontology ;
     dcterms:creator "Pau Colomé Diaz" ;
@@ -192,8 +272,18 @@ sc:hasDischargePort a owl:FunctionalProperty,
         "tiene puerto de descarga"@es ;
     rdfs:domain sc:Cargo ;
     rdfs:range sc:Port ;
+    owl:inverseOf sc:isDischargePortOf ;
     skos:definition "Links a crude oil cargo to the port where it is discharged."@en,
         "Vincula un cargamento de crudo con el puerto donde se descarga."@es .
+
+sc:isDischargePortOf a owl:ObjectProperty ;
+    rdfs:label "is discharge port of"@en,
+        "es puerto de descarga de"@es ;
+    rdfs:domain sc:Port ;
+    rdfs:range sc:Cargo ;
+    owl:inverseOf sc:hasDischargePort ;
+    skos:definition "Links a port to a crude oil cargo discharged there."@en,
+        "Vincula un puerto con un cargamento de crudo descargado en él."@es .
 
 sc:VesselNomination a owl:Class ;
     rdfs:label "Vessel Nomination"@en,

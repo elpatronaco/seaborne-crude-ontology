@@ -26,8 +26,19 @@ sc:backedByRecap a owl:ObjectProperty ;
     rdfs:domain sc:PhysicalCrudeContract ;
     rdfs:range sc:DealRecap ;
     rdfs:subPropertyOf sc:hasContractDocument ;
+    owl:inverseOf sc:backsContract ;
     skos:definition "Links a physical crude oil sales contract to the deal recap confirming its negotiated commercial terms."@en,
         "Vincula un contrato físico de compraventa de crudo con el resumen de operación que confirma sus términos comerciales negociados."@es .
+
+sc:backsContract a owl:ObjectProperty ;
+    rdfs:label "backs contract"@en,
+        "respalda contrato"@es ;
+    rdfs:domain sc:DealRecap ;
+    rdfs:range sc:PhysicalCrudeContract ;
+    rdfs:subPropertyOf sc:isContractDocumentOf ;
+    owl:inverseOf sc:backedByRecap ;
+    skos:definition "Links a deal recap to the physical crude oil sales contract whose negotiated commercial terms it confirms."@en,
+        "Vincula un resumen de operación con el contrato físico de compraventa de crudo cuyos términos comerciales negociados confirma."@es .
 
 sc:contractDate a owl:DatatypeProperty,
         owl:FunctionalProperty ;
@@ -53,8 +64,18 @@ sc:hasBuyer a owl:FunctionalProperty,
         "tiene comprador"@es ;
     rdfs:domain sc:PhysicalCrudeContract ;
     rdfs:range sc:Party ;
+    owl:inverseOf sc:isBuyerOf ;
     skos:definition "Links a physical crude oil sales contract to the party buying and receiving the crude oil."@en,
         "Vincula un contrato físico de compraventa de crudo con la parte que compra y recibe el crudo."@es .
+
+sc:isBuyerOf a owl:ObjectProperty ;
+    rdfs:label "is buyer of"@en,
+        "es comprador de"@es ;
+    rdfs:domain sc:Party ;
+    rdfs:range sc:PhysicalCrudeContract ;
+    owl:inverseOf sc:hasBuyer ;
+    skos:definition "Links a party to a physical crude oil sales contract in which it acts as the buyer."@en,
+        "Vincula una parte con un contrato físico de compraventa de crudo en el que actúa como comprador."@es .
 
 sc:hasContractedQuantity a owl:FunctionalProperty,
         owl:ObjectProperty ;
@@ -62,8 +83,18 @@ sc:hasContractedQuantity a owl:FunctionalProperty,
         "tiene cantidad contratada"@es ;
     rdfs:domain sc:PhysicalCrudeContract ;
     rdfs:range sc:CargoQuantity ;
+    owl:inverseOf sc:isContractedQuantityOf ;
     skos:definition "Links a physical crude oil sales contract to its per-cargo (parcel) contracted quantity baseline."@en,
         "Vincula un contrato físico de compraventa de crudo con la cantidad contratada base por cargamento o lote."@es .
+
+sc:isContractedQuantityOf a owl:ObjectProperty ;
+    rdfs:label "is contracted quantity of"@en,
+        "es cantidad contratada de"@es ;
+    rdfs:domain sc:CargoQuantity ;
+    rdfs:range sc:PhysicalCrudeContract ;
+    owl:inverseOf sc:hasContractedQuantity ;
+    skos:definition "Links a cargo quantity baseline to the physical crude oil sales contract it specifies."@en,
+        "Vincula una cantidad base de cargamento con el contrato físico de compraventa de crudo que la especifica."@es .
 
 sc:hasQuantityUnit a owl:FunctionalProperty,
         owl:ObjectProperty ;
@@ -71,8 +102,18 @@ sc:hasQuantityUnit a owl:FunctionalProperty,
         "tiene unidad de cantidad"@es ;
     rdfs:domain sc:CargoQuantity ;
     rdfs:range sc:QuantityUnit ;
+    owl:inverseOf sc:isQuantityUnitOf ;
     skos:definition "Links a cargo quantity to its unit of measure (such as barrel or metric tonne)."@en,
         "Vincula una cantidad de cargamento con su unidad de medida (como barril o tonelada métrica)."@es .
+
+sc:isQuantityUnitOf a owl:ObjectProperty ;
+    rdfs:label "is quantity unit of"@en,
+        "es unidad de cantidad de"@es ;
+    rdfs:domain sc:QuantityUnit ;
+    rdfs:range sc:CargoQuantity ;
+    owl:inverseOf sc:hasQuantityUnit ;
+    skos:definition "Links a unit of measure to a cargo quantity expressed in that unit."@en,
+        "Vincula una unidad de medida con una cantidad de cargamento expresada en dicha unidad."@es .
 
 sc:hasSeller a owl:FunctionalProperty,
         owl:ObjectProperty ;
@@ -80,8 +121,18 @@ sc:hasSeller a owl:FunctionalProperty,
         "tiene vendedor"@es ;
     rdfs:domain sc:PhysicalCrudeContract ;
     rdfs:range sc:Party ;
+    owl:inverseOf sc:isSellerOf ;
     skos:definition "Links a physical crude oil sales contract to the party selling and delivering the crude oil."@en,
         "Vincula un contrato físico de compraventa de crudo con la parte que vende y entrega el crudo."@es .
+
+sc:isSellerOf a owl:ObjectProperty ;
+    rdfs:label "is seller of"@en,
+        "es vendedor de"@es ;
+    rdfs:domain sc:Party ;
+    rdfs:range sc:PhysicalCrudeContract ;
+    owl:inverseOf sc:hasSeller ;
+    skos:definition "Links a party to a physical crude oil sales contract in which it acts as the seller."@en,
+        "Vincula una parte con un contrato físico de compraventa de crudo en el que actúa como vendedor."@es .
 
 sc:incorporatesGTC a owl:FunctionalProperty,
         owl:ObjectProperty ;
@@ -90,8 +141,19 @@ sc:incorporatesGTC a owl:FunctionalProperty,
     rdfs:domain sc:PhysicalCrudeContract ;
     rdfs:range sc:GTC ;
     rdfs:subPropertyOf sc:hasContractDocument ;
+    owl:inverseOf sc:isIncorporatedInContract ;
     skos:definition "Links a physical crude oil sales contract to the general terms and conditions incorporated into it."@en,
         "Vincula un contrato físico de compraventa de crudo con las condiciones generales incorporadas al mismo."@es .
+
+sc:isIncorporatedInContract a owl:ObjectProperty ;
+    rdfs:label "is incorporated in contract"@en,
+        "se incorpora en contrato"@es ;
+    rdfs:domain sc:GTC ;
+    rdfs:range sc:PhysicalCrudeContract ;
+    rdfs:subPropertyOf sc:isContractDocumentOf ;
+    owl:inverseOf sc:incorporatesGTC ;
+    skos:definition "Links general terms and conditions to a physical crude oil sales contract that incorporates them."@en,
+        "Vincula unas condiciones generales con un contrato físico de compraventa de crudo que las incorpora."@es .
 
 sc:nominationNoticeDays a owl:DatatypeProperty,
         owl:FunctionalProperty ;
@@ -181,8 +243,18 @@ sc:hasContractDocument a owl:ObjectProperty ;
         "tiene documento contractual"@es ;
     rdfs:domain sc:PhysicalCrudeContract ;
     rdfs:range sc:ContractDocument ;
+    owl:inverseOf sc:isContractDocumentOf ;
     skos:definition "Links a physical crude oil sales contract to one of its constituent contractual documents."@en,
         "Vincula un contrato físico de compraventa de crudo con uno de sus documentos contractuales constitutivos."@es .
+
+sc:isContractDocumentOf a owl:ObjectProperty ;
+    rdfs:label "is contract document of"@en,
+        "es documento contractual de"@es ;
+    rdfs:domain sc:ContractDocument ;
+    rdfs:range sc:PhysicalCrudeContract ;
+    owl:inverseOf sc:hasContractDocument ;
+    skos:definition "Links a contractual document to the physical crude oil sales contract it forms part of."@en,
+        "Vincula un documento contractual con el contrato físico de compraventa de crudo del que forma parte."@es .
 
 sc:Party a owl:Class ;
     rdfs:label "Party"@en,
