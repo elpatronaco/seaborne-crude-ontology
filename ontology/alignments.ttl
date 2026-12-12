@@ -4,6 +4,7 @@
 @prefix fibo-der-cm-ctr: <https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/CommoditiesContracts/> .
 @prefix fibo-fbc-fi-fi: <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/> .
 @prefix fibo-fnd-agr-ctr: <https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/> .
+@prefix gleif-l1: <https://www.gleif.org/ontology/L1/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix pmd-log: <https://w3id.org/pmd/log/> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
@@ -38,6 +39,8 @@ sc:ContractDocument rdfs:subClassOf fibo-fnd-agr-ctr:ContractDocument .
 sc:GuaranteedSpecification rdfs:subClassOf fibo-fnd-agr-ctr:ContractualCommitment .
 
 sc:IncotermRule rdfs:subClassOf fibo-fbc-fi-fi:StandardizedTerms .
+
+sc:LegalEntity skos:closeMatch gleif-l1:LegalEntity .
 
 sc:LogisticsEvent skos:closeMatch pmd-log:LOG_1000120 .
 

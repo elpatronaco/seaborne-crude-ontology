@@ -52,5 +52,24 @@ sc:belongsToCorporateGroup a owl:ObjectProperty;
   skos:definition "Links a legal entity to the corporate group that consolidates it."@en,
     "Vincula una entidad legal con el grupo corporativo que la consolida."@es.
 
+sc:CrudeImportMonthlyRecord a owl:Class;
+  rdfs:label "Crude Import Record"@en, "Registro de Importación de Crudo"@es;
+  skos:definition "EIA-814 Petroleum Monthly Import Record"@en,
+    "Registro EIA-814 mensual de importaciones de crudo reportadas por la EIA".
+
+sc:importedBy a owl:ObjectProperty;
+  rdfs:label "imported by"@en, "importado por"@es;
+  rdfs:domain sc:CrudeImportMonthlyRecord;
+  rdfs:range sc:LegalEntity;
+  rdfs:subPropertyOf sc:belongsToCorporateGroup;
+  skos:definition "Links a crude import record to the legal entity that imports it.".
+
+sc:imports a owl:ObjectProperty;
+  rdfs:label "imports"@en, "importa"@es;
+  owl:inverseOf sc:importedBy;
+  rdfs:domain sc:LegalEntity;
+  rdfs:range sc:CrudeImportRecord;
+  skos:definition "Links a legal entity to the crude import record that it imports.".
+
 [ ] a owl:AllDisjointClasses;
   owl:members ( sc:LegalEntity sc:CorporateGroup ).
