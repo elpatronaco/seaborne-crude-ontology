@@ -55,9 +55,9 @@ sc:BuyerVesselNominationContract a owl:Class ;
     skos:definition "Physical crude oil sales contract whose Incoterm rule requires the buyer to nominate the carrying vessel (FOB)."@en,
         "Contrato físico de compraventa de crudo cuya regla Incoterm obliga al comprador a nominar el buque transportista (FOB)."@es .
 
-sc:SellerFreightAndTransitRiskContract a owl:Class ;
-    rdfs:label "Seller Freight and Transit Risk Contract"@en,
-        "Contrato con Flete y Riesgo en Tránsito del Vendedor"@es ;
+sc:SellerFreightRiskContract a owl:Class ;
+    rdfs:label "Seller Freight-Risk Contract"@en,
+        "Contrato de Flete y Riesgo del Vendedor"@es ;
     rdfs:subClassOf sc:PhysicalCrudeContract ;
     owl:equivalentClass [ a owl:Class ;
             owl:intersectionOf ( sc:SellerFreightContract sc:SellerTransitRiskContract ) ] ;
