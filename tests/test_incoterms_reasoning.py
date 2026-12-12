@@ -21,7 +21,7 @@ INCOTERM_DEFINED_CLASSES = {
     SC.SellerInsuredContract,
     SC.BuyerVesselNominationContract,
     SC.SellerVesselNominationContract,
-    SC.SellerFreightAndTransitRiskContract,
+    SC.SellerFreightRiskContract,
 }
 
 
@@ -90,8 +90,8 @@ ex:contract_dap a sc:SpotContract ;
     assert unsat == [], f"Unsatisfiable sc: classes found: {unsat}"
 
     # Composite class subsumption (CQ05)
-    assert (SC.SellerFreightAndTransitRiskContract, RDFS.subClassOf, SC.SellerFreightContract) in g
-    assert (SC.SellerFreightAndTransitRiskContract, RDFS.subClassOf, SC.SellerTransitRiskContract) in g
+    assert (SC.SellerFreightRiskContract, RDFS.subClassOf, SC.SellerFreightContract) in g
+    assert (SC.SellerFreightRiskContract, RDFS.subClassOf, SC.SellerTransitRiskContract) in g
 
     # Risk transfer point assertions per Incoterm rule (asserted in incoterms.ttl)
     incoterms_g = Graph().parse(ROOT / "ontology" / "incoterms.ttl", format="turtle")
@@ -122,7 +122,7 @@ ex:contract_dap a sc:SpotContract ;
             SC.SellerTransitRiskContract,
             SC.SellerFreightContract,
             SC.SellerVesselNominationContract,
-            SC.SellerFreightAndTransitRiskContract,
+            SC.SellerFreightRiskContract,
         },
     }
 
