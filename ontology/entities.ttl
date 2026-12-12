@@ -51,3 +51,6 @@ sc:belongsToCorporateGroup a owl:ObjectProperty;
   owl:inverseOf sc:hasGroupMember;
   skos:definition "Links a legal entity to the corporate group that consolidates it."@en,
     "Vincula una entidad legal con el grupo corporativo que la consolida."@es.
+
+[ ] a owl:AllDisjointClasses;
+  owl:members ( sc:LegalEntity sc:CorporateGroup ).
