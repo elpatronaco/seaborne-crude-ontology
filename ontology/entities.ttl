@@ -35,13 +35,19 @@ sc:CorporateGroup a owl:Class;
   skos:definition "Aggregation or group of legal entities that operate under a bigger corporate group or parent company"@en,
     "Agregación o grupo de entidades legales que operan bajo un grupo corporativo más grande o empresa matriz"@es.
 
-sc:hasLegalEntity a owl:ObjectProperty;
-  rdfs:label "has legal entity"@en, "tiene entidad legal"@es;
+sc:hasGroupMember a owl:ObjectProperty;
+  rdfs:label "has group member"@en, "tiene miembro del grupo"@es;
   rdfs:domain sc:CorporateGroup;
-  rdfs:range sc:LegalEntity.
+  rdfs:range sc:LegalEntity;
+  owl:inverseOf sc:belongsToCorporateGroup;
+  skos:definition "Links a corporate group to a legal entity that belongs to it under consolidating ownership."@en,
+    "Vincula un grupo corporativo con una entidad legal que pertenece a él bajo propiedad consolidadora."@es.
 
-sc:isOperatedBy a owl:ObjectProperty;
-  rdfs:label "is operated by"@en, "está operado por"@es;
+sc:belongsToCorporateGroup a owl:ObjectProperty;
+  rdfs:label "belongs to corporate group"@en,
+    "pertenece al grupo corporativo"@es;
   rdfs:domain sc:LegalEntity;
   rdfs:range sc:CorporateGroup;
-  owl:inverseOf sc:hasLegalEntity.
+  owl:inverseOf sc:hasGroupMember;
+  skos:definition "Links a legal entity to the corporate group that consolidates it."@en,
+    "Vincula una entidad legal con el grupo corporativo que la consolida."@es.
