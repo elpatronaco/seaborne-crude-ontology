@@ -1,3 +1,5 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix sc: <https://w3id.org/seaborne-crude#>.
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -22,3 +24,18 @@ skos:definition a owl:AnnotationProperty .
     owl:versionIRI <https://w3id.org/seaborne-crude/entities/0.1.0> ;
     owl:versionInfo "0.1.0" .
 
+sc:LegalEntity a owl:Class ;
+    rdfs:label "Legal entity"@en, "Entidad legal"@es .
+    skos:definition "Organization or juridic person that constitutes a legal entity"@en, "Organización o persona jurídica que constituye una entidad legal"@es .
+    rdfs:subClassOf sc:Party ;
+
+sc:CorporateGroup a owl:Class ;
+    rdfs:label "Corporate Group"@en, "Grupo Corporativo"@es .
+    rdfs:do
+    skos:definition "Aggregation or group of legal entities that operate under a bigger corporate group or parent company"@en, "Agregación o grupo de entidades legales que operan bajo un grupo corporativo más grande o empresa matriz"@es .
+
+sc:hasLegalEntity a owl:ObjectProperty ;
+    rdfs:label "has legal entity"@en, "tiene entidad legal"@es .
+    rdfs:domain sc:CorporateGroup ;
+    rdfs:range sc:LegalEntity .
+    
