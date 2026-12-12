@@ -1,41 +1,47 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
 @prefix sc: <https://w3id.org/seaborne-crude#>.
-@prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix owl: <http://www.w3.org/2002/07/owl#>.
+@prefix skos: <http://www.w3.org/2004/02/skos/core#>.
 
-dcterms:creator a owl:AnnotationProperty .
+dcterms:creator a owl:AnnotationProperty.
 
-dcterms:description a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty.
 
-dcterms:license a owl:AnnotationProperty .
+dcterms:license a owl:AnnotationProperty.
 
-dcterms:title a owl:AnnotationProperty .
+dcterms:title a owl:AnnotationProperty.
 
-skos:definition a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty.
 
-<https://w3id.org/seaborne-crude/entities> a owl:Ontology ;
-    dcterms:creator "Pau Colomé Diaz" ;
-    dcterms:description "Module covering legal entity identification and parent-subsidiary corporate group aggregation using GLEIF L1/L2."@en,
-        "Módulo que cubre la identificación de entidades legales y la agregación jerárquica por grupos corporativos (padres-subsidiarias) utilizando los niveles L1/L2 de GLEIF."@es ;
-    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:title "Seaborne-Traded Crude Oil Ontology: Entities Module"@en,
-        "Ontología de Comercio Marítimo de Crudo: Módulo de Entidades"@es ;
-    owl:versionIRI <https://w3id.org/seaborne-crude/entities/0.1.0> ;
-    owl:versionInfo "0.1.0" .
+<https://w3id.org/seaborne-crude/entities> a owl:Ontology;
+  dcterms:creator "Pau Colomé Diaz";
+  dcterms:description "Module covering legal entity identification and parent-subsidiary corporate group aggregation using GLEIF L1/L2."@en,
+    "Módulo que cubre la identificación de entidades legales y la agregación jerárquica por grupos corporativos (padres-subsidiarias) utilizando los niveles L1/L2 de GLEIF."@es;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/>;
+  dcterms:title "Seaborne-Traded Crude Oil Ontology: Entities Module"@en,
+    "Ontología de Comercio Marítimo de Crudo: Módulo de Entidades"@es;
+  owl:versionIRI <https://w3id.org/seaborne-crude/entities/0.1.0>;
+  owl:versionInfo "0.1.0".
 
-sc:LegalEntity a owl:Class ;
-    rdfs:label "Legal entity"@en, "Entidad legal"@es .
-    skos:definition "Organization or juridic person that constitutes a legal entity"@en, "Organización o persona jurídica que constituye una entidad legal"@es .
-    rdfs:subClassOf sc:Party ;
+sc:LegalEntity a owl:Class;
+  rdfs:label "Legal entity"@en, "Entidad legal"@es;
+  skos:definition "Organization or juridic person that constitutes a legal entity"@en,
+    "Organización o persona jurídica que constituye una entidad legal"@es;
+  rdfs:subClassOf sc:Party.
 
-sc:CorporateGroup a owl:Class ;
-    rdfs:label "Corporate Group"@en, "Grupo Corporativo"@es .
-    rdfs:do
-    skos:definition "Aggregation or group of legal entities that operate under a bigger corporate group or parent company"@en, "Agregación o grupo de entidades legales que operan bajo un grupo corporativo más grande o empresa matriz"@es .
+sc:CorporateGroup a owl:Class;
+  rdfs:label "Corporate Group"@en, "Grupo Corporativo"@es;
+  skos:definition "Aggregation or group of legal entities that operate under a bigger corporate group or parent company"@en,
+    "Agregación o grupo de entidades legales que operan bajo un grupo corporativo más grande o empresa matriz"@es.
 
-sc:hasLegalEntity a owl:ObjectProperty ;
-    rdfs:label "has legal entity"@en, "tiene entidad legal"@es .
-    rdfs:domain sc:CorporateGroup ;
-    rdfs:range sc:LegalEntity .
-    
+sc:hasLegalEntity a owl:ObjectProperty;
+  rdfs:label "has legal entity"@en, "tiene entidad legal"@es;
+  rdfs:domain sc:CorporateGroup;
+  rdfs:range sc:LegalEntity.
+
+sc:isOperatedBy a owl:ObjectProperty;
+  rdfs:label "is operated by"@en, "está operado por"@es;
+  rdfs:domain sc:LegalEntity;
+  rdfs:range sc:CorporateGroup;
+  owl:inverseOf sc:hasLegalEntity.
